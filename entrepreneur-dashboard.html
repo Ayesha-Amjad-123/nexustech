@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Nexus – Entrepreneur Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{font-family:'Inter',sans-serif;}
+    .card-hover:hover { transform: translateY(-6px); transition: all 0.3s; }
+    .stat-number { font-size: 2.2rem; line-height: 1; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-2">
+      <i class="fas fa-chart-line text-blue-600 text-3xl"></i>
+      <span class="text-2xl font-black text-gray-900">Nexus<span class="text-blue-600">Platform</span></span>
+      <span class="ml-3 bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Entrepreneur</span>
+    </div>
+    <div class="flex items-center gap-5">
+      <button onclick="showNotifications()" class="relative text-gray-600 hover:text-blue-600">
+        <i class="fas fa-bell text-xl"></i>
+        <span id="notif-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">1</span>
+      </button>
+      <span id="user-name" class="text-sm font-medium hidden md:inline"></span>
+      <button onclick="logout()" class="text-red-500 hover:text-red-600 text-sm font-medium">Logout</button>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-5 md:px-8 py-10">
+  <div class="flex justify-between items-end mb-8 flex-wrap gap-4">
+    <div>
+      <h1 class="text-4xl font-bold">Startup Dashboard, <span id="welcome-name" class="text-blue-600"></span> 🚀</h1>
+      <p class="text-gray-500 mt-1">Manage investor meetings, documents & funding</p>
+    </div>
+    <button onclick="startTour()" class="bg-blue-100 text-blue-700 px-5 py-2.5 rounded-2xl text-sm font-medium hover:bg-blue-200 flex items-center gap-2">
+      <i class="fas fa-map-signs"></i> Guided Tour
+    </button>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="bg-white p-6 rounded-3xl shadow-sm card-hover">
+      <div class="flex justify-between">
+        <div><p class="text-gray-500 text-sm">Wallet Balance</p><p id="wallet-balance" class="stat-number font-bold text-green-600 mt-2">$0</p></div>
+        <i class="fas fa-wallet text-4xl text-green-100"></i>
+      </div>
+      <button onclick="goToPayments()" class="mt-4 text-xs bg-gray-100 px-3 py-1 rounded-full">View History →</button>
+    </div>
+    <div class="bg-white p-6 rounded-3xl shadow-sm card-hover">
+      <div class="flex justify-between">
+        <div><p class="text-gray-500 text-sm">Active Meetings</p><p id="meeting-count" class="stat-number font-bold text-blue-600 mt-2">0</p></div>
+        <i class="fas fa-calendar-check text-4xl text-blue-100"></i>
+      </div>
+    </div>
+    <div class="bg-white p-6 rounded-3xl shadow-sm card-hover">
+      <div class="flex justify-between">
+        <div><p class="text-gray-500 text-sm">Investor Requests</p><p id="pending-count" class="stat-number font-bold text-orange-600 mt-2">0</p></div>
+        <i class="fas fa-handshake text-4xl text-orange-100"></i>
+      </div>
+    </div>
+    <div class="bg-white p-6 rounded-3xl shadow-sm card-hover">
+      <div class="flex justify-between">
+        <div><p class="text-gray-500 text-sm">Documents Signed</p><p id="signed-count" class="stat-number font-bold text-purple-600 mt-2">0</p></div>
+        <i class="fas fa-file-signature text-4xl text-purple-100"></i>
+      </div>
+      <button onclick="goToDocuments()" class="mt-4 text-xs bg-gray-100 px-3 py-1 rounded-full">Manage Docs →</button>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-7 gap-6 mt-8">
+    <!-- Upcoming Meetings (accepted) -->
+    <div class="md:col-span-4 bg-white rounded-3xl shadow-sm p-6">
+      <h2 class="text-xl font-semibold mb-5">📅 Upcoming Meetings</h2>
+      <div id="upcoming-list" class="space-y-4"></div>
+    </div>
+
+    <!-- Incoming Investor Requests with Accept/Decline Buttons -->
+    <div class="md:col-span-3 bg-white rounded-3xl shadow-sm p-6">
+      <h2 class="text-xl font-semibold mb-5">🤝 Investor Meeting Requests</h2>
+      <div id="investor-requests" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+    <button onclick="goToDocuments()" class="bg-blue-50 text-blue-700 p-4 rounded-2xl flex flex-col items-center gap-2 hover:bg-blue-100">
+      <i class="fas fa-upload text-2xl"></i><span>Upload Document</span>
+    </button>
+    <button onclick="goToDocuments()" class="bg-purple-50 text-purple-700 p-4 rounded-2xl flex flex-col items-center gap-2 hover:bg-purple-100">
+      <i class="fas fa-signature text-2xl"></i><span>Sign Document</span>
+    </button>
+    <button onclick="goToVideoCall()" class="bg-green-50 text-green-700 p-4 rounded-2xl flex flex-col items-center gap-2 hover:bg-green-100">
+      <i class="fas fa-video text-2xl"></i><span>Join Video Call</span>
+    </button>
+    <button onclick="goToPayments()" class="bg-amber-50 text-amber-700 p-4 rounded-2xl flex flex-col items-center gap-2 hover:bg-amber-100">
+      <i class="fas fa-dollar-sign text-2xl"></i><span>Funding / Payments</span>
+    </button>
+  </div>
+</main>
+
+<!-- Notifications Modal -->
+<div id="notif-modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+  <div class="bg-white w-full max-w-md rounded-3xl p-6">
+    <h3 class="font-semibold text-lg mb-4">Notifications</h3>
+    <div id="notif-list" class="space-y-3"></div>
+    <button onclick="closeNotifModal()" class="mt-6 w-full py-3 bg-gray-100 rounded-2xl">Close</button>
+  </div>
+</div>
+
+<footer class="bg-white border-t mt-16 py-12">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid md:grid-cols-4 gap-8">
+    <div><div class="flex items-center gap-2"><i class="fas fa-chart-line text-blue-600 text-xl"></i><span class="font-black text-xl">Nexus<span class="text-blue-600">Platform</span></span></div><p class="text-gray-500 text-sm mt-3">Empowering smarter collaboration.</p></div>
+    <div><h4 class="font-bold">Product</h4><ul class="mt-3 space-y-2 text-sm text-gray-500"><li>Features</li><li>Pricing</li><li>Security</li></ul></div>
+    <div><h4 class="font-bold">Company</h4><ul class="mt-3 space-y-2 text-sm text-gray-500"><li>About</li><li>Blog</li><li>Careers</li></ul></div>
+    <div><h4 class="font-bold">Contact</h4><ul class="mt-3 space-y-2 text-sm text-gray-500"><li><i class="fas fa-envelope mr-2"></i> hello@nexus.com</li></ul></div>
+  </div>
+  <div class="text-center text-gray-400 text-sm border-t mt-10 pt-6">© 2026 Nexus Platform</div>
+</footer>
+
+<script>
+const STORAGE_SESSION = "nexus_session";
+const STORAGE_USERS = "nexus_users";
+const STORAGE_WALLET = "nexus_wallet";
+const STORAGE_MEETINGS = "nexus_meetings";
+const STORAGE_DOCUMENTS = "nexus_documents";
+
+if (!localStorage.getItem(STORAGE_SESSION)) window.location.href = 'login.html';
+let currentUser = JSON.parse(localStorage.getItem(STORAGE_SESSION));
+if (currentUser.role !== 'entrepreneur') {
+  alert("This dashboard is for Entrepreneurs only.");
+  window.location.href = 'investor-dashboard.html';
+}
+
+function loadData(key, def=[]) { return JSON.parse(localStorage.getItem(key) || JSON.stringify(def)); }
+function saveData(key, data) { localStorage.setItem(key, JSON.stringify(data)); }
+
+// ========== FORCE MOCK PENDING REQUEST FOR ENTREPRENEUR ==========
+function ensureMockData() {
+  let meetings = loadData(STORAGE_MEETINGS, []);
+  let pendingForMe = meetings.filter(m => m.entrepreneurId === currentUser.id && m.status === 'pending');
+  
+  // If no pending request exists for this entrepreneur, create one
+  if (pendingForMe.length === 0) {
+    // Get or create a mock investor
+    let users = loadData(STORAGE_USERS, []);
+    let investor = users.find(u => u.role === 'investor');
+    if (!investor) {
+      investor = { id: 'mock_investor_' + Date.now(), email: 'investor@example.com', password: '123', role: 'investor', name: 'Alex Venture' };
+      users.push(investor);
+      saveData(STORAGE_USERS, users);
+    }
+    
+    const newMeeting = {
+      id: Date.now(),
+      investorId: investor.id,
+      investorName: investor.name,
+      entrepreneurId: currentUser.id,
+      entrepreneurName: currentUser.name,
+      datetime: new Date(Date.now() + 2 * 86400000).toISOString(),
+      title: 'Investment Pitch Discussion',
+      status: 'pending'
+    };
+    meetings.push(newMeeting);
+    saveData(STORAGE_MEETINGS, meetings);
+  }
+  
+  // Also ensure at least one accepted meeting for upcoming section
+  let acceptedForMe = meetings.filter(m => m.entrepreneurId === currentUser.id && m.status === 'accepted');
+  if (acceptedForMe.length === 0) {
+    let users = loadData(STORAGE_USERS, []);
+    let investor = users.find(u => u.role === 'investor');
+    if (!investor) {
+      investor = { id: 'mock_investor_2', email: 'investor2@example.com', password: '123', role: 'investor', name: 'Sarah Capital' };
+      users.push(investor);
+      saveData(STORAGE_USERS, users);
+    }
+    const acceptedMeeting = {
+      id: Date.now() + 1,
+      investorId: investor.id,
+      investorName: investor.name,
+      entrepreneurId: currentUser.id,
+      entrepreneurName: currentUser.name,
+      datetime: new Date(Date.now() + 5 * 86400000).toISOString(),
+      title: 'Term Sheet Finalization',
+      status: 'accepted'
+    };
+    meetings.push(acceptedMeeting);
+    saveData(STORAGE_MEETINGS, meetings);
+  }
+  
+  // Initialize wallet
+  let wallets = loadData(STORAGE_WALLET, {});
+  if (!wallets[currentUser.id]) wallets[currentUser.id] = 12500;
+  saveData(STORAGE_WALLET, wallets);
+  
+  // Initialize documents
+  let docs = loadData(STORAGE_DOCUMENTS, []);
+  if (docs.length === 0) {
+    docs.push({ id: 'doc1', name: 'Term Sheet.pdf', entrepreneurId: currentUser.id, status: 'draft', signerId: null });
+    docs.push({ id: 'doc2', name: 'NDA.pdf', entrepreneurId: currentUser.id, status: 'signed', signerId: 'mock_investor' });
+    saveData(STORAGE_DOCUMENTS, docs);
+  }
+}
+
+// Call immediately
+ensureMockData();
+
+function updateDashboard() {
+  document.getElementById('user-name').innerText = currentUser.name;
+  document.getElementById('welcome-name').innerText = currentUser.name.split(' ')[0];
+  
+  let wallets = loadData(STORAGE_WALLET, {});
+  document.getElementById('wallet-balance').innerText = '$' + (wallets[currentUser.id] || 0).toLocaleString();
+  
+  let meetings = loadData(STORAGE_MEETINGS, []);
+  let myMeetings = meetings.filter(m => m.entrepreneurId === currentUser.id);
+  let accepted = myMeetings.filter(m => m.status === 'accepted');
+  let pending = myMeetings.filter(m => m.status === 'pending');
+  document.getElementById('meeting-count').innerText = accepted.length;
+  document.getElementById('pending-count').innerText = pending.length;
+  
+  // Upcoming Meetings (Accepted)
+  let upcomingDiv = document.getElementById('upcoming-list');
+  if (accepted.length) {
+    upcomingDiv.innerHTML = accepted.map(m => `
+      <div class="flex justify-between bg-gray-50 p-4 rounded-2xl">
+        <div>
+          <p class="font-medium">${m.title}</p>
+          <p class="text-xs text-gray-500">with ${m.investorName} on ${new Date(m.datetime).toLocaleString()}</p>
+        </div>
+        <button onclick="joinMeeting('${m.id}')" class="bg-blue-600 text-white px-4 py-2 rounded-xl text-sm">Join Call</button>
+      </div>
+    `).join('');
+  } else {
+    upcomingDiv.innerHTML = '<p class="text-gray-400 text-center py-6">No upcoming meetings yet.</p>';
+  }
+  
+  // Investor Requests (Pending with Accept/Decline)
+  let reqDiv = document.getElementById('investor-requests');
+  if (pending.length) {
+    reqDiv.innerHTML = pending.map(m => `
+      <div class="bg-yellow-50 p-4 rounded-2xl flex justify-between items-center">
+        <div>
+          <p class="font-medium">${m.title}</p>
+          <p class="text-xs">From: ${m.investorName} on ${new Date(m.datetime).toLocaleString()}</p>
+        </div>
+        <div>
+          <button onclick="respondToMeeting('${m.id}', 'accepted')" class="bg-green-600 text-white px-3 py-1 rounded-xl text-sm mr-2">Accept</button>
+          <button onclick="respondToMeeting('${m.id}', 'rejected')" class="bg-red-500 text-white px-3 py-1 rounded-xl text-sm">Decline</button>
+        </div>
+      </div>
+    `).join('');
+  } else {
+    reqDiv.innerHTML = '<p class="text-gray-400 text-center py-6">No pending requests from investors.</p>';
+  }
+  
+  let docs = loadData(STORAGE_DOCUMENTS, []);
+  let signed = docs.filter(d => d.entrepreneurId === currentUser.id && d.status === 'signed').length;
+  document.getElementById('signed-count').innerText = signed;
+}
+
+// Accept/Decline function
+function respondToMeeting(meetingId, status) {
+  let meetings = loadData(STORAGE_MEETINGS, []);
+  let meeting = meetings.find(m => m.id == meetingId);
+  if (meeting) {
+    meeting.status = status;
+    saveData(STORAGE_MEETINGS, meetings);
+    alert(`Meeting ${status === 'accepted' ? 'accepted' : 'declined'} successfully!`);
+    updateDashboard();
+  } else {
+    alert('Meeting not found');
+  }
+}
+
+function joinMeeting(meetingId) {
+  window.location.href = `video.html?meetingId=${meetingId}`;
+}
+function goToDocuments() { window.location.href = 'documents.html'; }
+function goToVideoCall() { window.location.href = 'video.html'; }
+function goToPayments() { window.location.href = 'payments.html'; }
+function showNotifications() {
+  document.getElementById('notif-modal').classList.remove('hidden');
+  document.getElementById('notif-list').innerHTML = `
+    <div class="p-3 bg-blue-50 rounded-xl">📅 New meeting request from Investor</div>
+    <div class="p-3 bg-green-50 rounded-xl">💰 Funding received: $50,000</div>
+  `;
+}
+function closeNotifModal() { document.getElementById('notif-modal').classList.add('hidden'); }
+function startTour() {
+  alert("🚀 Entrepreneur Tour:\n• View wallet & funding\n• Accept/decline investor meeting requests\n• Upload & sign documents\n• Join video calls from accepted meetings");
+}
+function logout() {
+  localStorage.removeItem(STORAGE_SESSION);
+  window.location.href = 'index.html';
+}
+window.onload = updateDashboard;
+</script>
+</body>
+</html>

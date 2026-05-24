@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Nexus – Investor & Entrepreneur Collaboration Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+    .gradient-bg { background: linear-gradient(135deg, #eef2ff 0%, #ffffff 100%); }
+    .card-hover { transition: all 0.25s ease; }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.1); }
+    .btn-primary { background: #2563eb; transition: 0.2s; }
+    .btn-primary:hover { background: #1d4ed8; transform: translateY(-2px); }
+  </style>
+</head>
+<body class="bg-white text-gray-800">
+
+<header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-100">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-4 flex flex-wrap justify-between items-center">
+    <div class="flex items-center gap-2">
+      <i class="fas fa-chart-line text-blue-600 text-2xl"></i>
+      <span class="text-xl md:text-2xl font-black text-gray-900">Nexus<span class="text-blue-600">Platform</span></span>
+    </div>
+    <nav class="hidden md:flex gap-7 text-gray-600 font-medium">
+      <a href="#features" class="hover:text-blue-600 transition">Features</a>
+      <a href="#how-it-works" class="hover:text-blue-600 transition">How it works</a>
+      <a href="#roles" class="hover:text-blue-600 transition">For Investors & Entrepreneurs</a>
+      <a href="#contact" class="hover:text-blue-600 transition">Contact</a>
+    </nav>
+    <div class="flex items-center gap-4">
+      <a href="login.html" class="hidden md:block bg-blue-600 text-white px-5 py-2 rounded-full text-sm font-semibold shadow-md hover:bg-blue-700 transition">Get Early Access</a>
+      <button id="mobile-menu-btn" class="md:hidden text-gray-600 text-2xl"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="md:hidden hidden bg-white border-t px-5 py-4 flex flex-col gap-3">
+    <a href="#features">Features</a>
+    <a href="#how-it-works">How it works</a>
+    <a href="#roles">For Investors & Entrepreneurs</a>
+    <a href="#contact">Contact</a>
+    <a href="login.html" class="bg-blue-600 text-white text-center py-2 rounded-full">Get Early Access</a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section class="gradient-bg overflow-hidden py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="flex flex-col lg:flex-row items-center gap-12">
+        <div class="flex-1 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 bg-blue-100 text-blue-700 rounded-full px-4 py-1.5 text-sm font-semibold mb-6">
+            <i class="fas fa-rocket"></i> <span>Launching Summer 2026</span>
+          </div>
+          <h1 class="text-4xl md:text-5xl lg:text-4xl font-extrabold tracking-tight text-gray-900 leading-tight">
+            Connect, Collaborate, <span class="text-blue-600">Close Deals</span> Faster
+          </h1>
+          <p class="text-gray-600 text-lg mt-6 max-w-xl mx-auto lg:mx-0">
+            Nexus is the all‑in‑one collaboration suite for investors and entrepreneurs. Schedule meetings, video call, sign documents, and manage funding — all in one place.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-4 justify-center lg:justify-start">
+            <a href="login.html" class="btn-primary text-white px-7 py-3 rounded-full font-semibold shadow-lg">Request Demo</a>
+            <a href="#features" class="border border-blue-600 text-blue-600 px-7 py-3 rounded-full font-semibold hover:bg-blue-50 transition">Explore Features</a>
+          </div>
+          <div class="flex items-center gap-5 justify-center lg:justify-start mt-8 text-sm text-gray-500">
+            <span><i class="fas fa-check-circle text-blue-500"></i> No credit card</span>
+            <span><i class="fas fa-check-circle text-blue-500"></i> Free 30‑day trial</span>
+            <span><i class="fas fa-check-circle text-blue-500"></i> Cancel anytime</span>
+          </div>
+        </div>
+        <div class="flex-1 flex justify-center">
+          <div class="relative w-full max-w-md lg:max-w-lg">
+            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-100">
+              <div class="bg-gray-50 px-4 py-2 flex items-center gap-2 border-b">
+                <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                <span class="text-xs text-gray-500 ml-2">dashboard.nexus.app</span>
+              </div>
+              <div class="p-5">
+                <div class="flex justify-between items-center mb-4">
+                  <span class="font-bold text-blue-600">Wallet: $12,500</span>
+                  <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">Investor</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3 text-sm">
+                  <div class="bg-blue-50 p-2 rounded-lg"><i class="fas fa-calendar-alt text-blue-600 mr-1"></i> 3 meetings today</div>
+                  <div class="bg-blue-50 p-2 rounded-lg"><i class="fas fa-file-signature text-blue-600 mr-1"></i> 2 docs signed</div>
+                </div>
+                <div class="mt-4 h-1 bg-gray-200 rounded-full"><div class="w-2/3 h-1 bg-blue-600 rounded-full"></div></div>
+                <p class="text-xs text-gray-400 mt-3">Next meeting: Pitch call, 2:00 PM</p>
+              </div>
+            </div>
+            <div class="absolute -top-4 -right-4 w-20 h-20 bg-blue-200 rounded-full blur-2xl opacity-50 -z-10"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section (6 tasks) -->
+  <section id="features" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-blue-600 font-semibold uppercase tracking-wide">Powerful Features</span>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2">Everything you need to supercharge collaboration</h2>
+        <p class="text-gray-500 mt-4">Built for investors and entrepreneurs to streamline workflows, from first contact to signed deal.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+        <!-- Calendar -->
+        <div class="bg-gray-50 p-6 rounded-2xl card-hover border border-gray-100">
+          <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4"><i class="fas fa-calendar-check text-blue-600 text-xl"></i></div>
+          <h3 class="text-xl font-bold">Smart Meeting Scheduler</h3>
+          <p class="text-gray-500 mt-2">Set availability, send meeting requests, accept/decline with one click.</p>
+          <ul class="mt-3 text-sm text-gray-600 space-y-1">
+            <li><i class="fas fa-check-circle text-blue-500 text-xs mr-2"></i> Availability slots</li>
+            <li><i class="fas fa-check-circle text-blue-500 text-xs mr-2"></i> Request & confirm meetings</li>
+          </ul>
+        </div>
+        <!-- Video Call -->
+        <div class="bg-gray-50 p-6 rounded-2xl card-hover border border-gray-100">
+          <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4"><i class="fas fa-video text-blue-600 text-xl"></i></div>
+          <h3 class="text-xl font-bold">Video Call Suite</h3>
+          <p class="text-gray-500 mt-2">HD video meetings with screen share, audio/video toggles.</p>
+          <ul class="mt-3 text-sm text-gray-600 space-y-1">
+            <li><i class="fas fa-check-circle text-blue-500 text-xs mr-2"></i> Start/End call controls</li>
+            <li><i class="fas fa-check-circle text-blue-500 text-xs mr-2"></i> Screen sharing support</li>
+          </ul>
+        </div>
+        <!-- Document Chamber -->
+        <div class="bg-gray-50 p-6 rounded-2xl card-hover border border-gray-100">
+          <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4"><i class="fas fa-file-contract text-blue-600 text-xl"></i></div>
+          <h3 class="text-xl font-bold">Document Chamber</h3>
+          <p class="text-gray-500 mt-2">Upload contracts, e‑signature, track status (Draft/Review/Signed).</p>
+          <ul class="mt-3 text-sm text-gray-600 space-y-1">
+            <li><i class="fas fa-check-circle text-blue-500 text-xs mr-2"></i> E‑signature mockup</li>
+            <li><i class="fas fa-check-circle text-blue-500 text-xs mr-2"></i> Status labels</li>
+          </ul>
+        </div>
+        <!-- Payments -->
+        <div class="bg-gray-50 p-6 rounded-2xl card-hover border border-gray-100">
+          <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4"><i class="fas fa-coins text-blue-600 text-xl"></i></div>
+          <h3 class="text-xl font-bold">Mock Payment Hub</h3>
+          <p class="text-gray-500 mt-2">Deposit, withdraw, transfer, and simulate investment deals.</p>
+          <ul class="mt-3 text-sm text-gray-600 space-y-1">
+            <li><i class="fas fa-check-circle text-blue-500 text-xs mr-2"></i> Wallet balance dashboard</li>
+            <li><i class="fas fa-check-circle text-blue-500 text-xs mr-2"></i> Transaction history</li>
+          </ul>
+        </div>
+        <!-- Security -->
+        <div class="bg-gray-50 p-6 rounded-2xl card-hover border border-gray-100">
+          <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4"><i class="fas fa-shield-alt text-blue-600 text-xl"></i></div>
+          <h3 class="text-xl font-bold">Enterprise‑Grade Security</h3>
+          <p class="text-gray-500 mt-2">Password strength meter, 2FA mock, role‑based dashboards.</p>
+          <ul class="mt-3 text-sm text-gray-600 space-y-1">
+            <li><i class="fas fa-check-circle text-blue-500 text-xs mr-2"></i> Multi‑step login (OTP mock)</li>
+            <li><i class="fas fa-check-circle text-blue-500 text-xs mr-2"></i> Role‑specific UI</li>
+          </ul>
+        </div>
+        <!-- Guided Tour -->
+        <div class="bg-gray-50 p-6 rounded-2xl card-hover border border-gray-100">
+          <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4"><i class="fas fa-compass text-blue-600 text-xl"></i></div>
+          <h3 class="text-xl font-bold">Interactive Walkthrough</h3>
+          <p class="text-gray-500 mt-2">Built‑in guided tour to help new users navigate all modules.</p>
+          <ul class="mt-3 text-sm text-gray-600 space-y-1">
+            <li><i class="fas fa-check-circle text-blue-500 text-xs mr-2"></i> Step‑by‑step onboarding</li>
+            <li><i class="fas fa-check-circle text-blue-500 text-xs mr-2"></i> Responsive design</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 text-center">
+      <span class="text-blue-600 font-semibold uppercase">Simple Process</span>
+      <h2 class="text-3xl md:text-4xl font-bold mt-2">From connection to closing in 4 steps</h2>
+      <div class="grid md:grid-cols-4 gap-8 mt-12">
+        <div><div class="bg-white rounded-2xl p-6 shadow-sm"><div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto">1</div><h3 class="font-bold mt-4">Sign up</h3><p class="text-sm text-gray-500">Create your account as Investor or Entrepreneur</p></div></div>
+        <div><div class="bg-white rounded-2xl p-6 shadow-sm"><div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto">2</div><h3 class="font-bold mt-4">Set Availability</h3><p class="text-sm text-gray-500">Define your calendar slots & send meeting requests</p></div></div>
+        <div><div class="bg-white rounded-2xl p-6 shadow-sm"><div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto">3</div><h3 class="font-bold mt-4">Collaborate</h3><p class="text-sm text-gray-500">Video calls, document sharing & e‑signature</p></div></div>
+        <div><div class="bg-white rounded-2xl p-6 shadow-sm"><div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto">4</div><h3 class="font-bold mt-4">Secure Funding</h3><p class="text-sm text-gray-500">Transfer mock funds & finalize the deal</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Role-Based Dashboards -->
+  <section id="roles" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-blue-600 font-semibold uppercase">Tailored experience</span>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2">One platform, two powerful views</h2>
+        <p class="text-gray-500 mt-4">Investors and entrepreneurs each see exactly what they need.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8 mt-12">
+        <div class="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-6 shadow-md border">
+          <div class="flex items-center gap-2"><i class="fas fa-chart-line text-blue-700 text-2xl"></i><h3 class="text-2xl font-bold">Investor Dashboard</h3></div>
+          <ul class="mt-4 space-y-2 text-gray-700">
+            <li><i class="fas fa-check-circle text-blue-500 mr-2"></i> View funding opportunities</li>
+            <li><i class="fas fa-check-circle text-blue-500 mr-2"></i> Manage portfolio & transaction history</li>
+            <li><i class="fas fa-check-circle text-blue-500 mr-2"></i> Accept/decline pitch meetings</li>
+            <li><i class="fas fa-check-circle text-blue-500 mr-2"></i> Mock investment flows</li>
+          </ul>
+        </div>
+        <div class="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-6 shadow-md border">
+          <div class="flex items-center gap-2"><i class="fas fa-rocket text-blue-700 text-2xl"></i><h3 class="text-2xl font-bold">Entrepreneur Dashboard</h3></div>
+          <ul class="mt-4 space-y-2 text-gray-700">
+            <li><i class="fas fa-check-circle text-blue-500 mr-2"></i> Request meetings with investors</li>
+            <li><i class="fas fa-check-circle text-blue-500 mr-2"></i> Upload pitch decks & term sheets</li>
+            <li><i class="fas fa-check-circle text-blue-500 mr-2"></i> Track document status</li>
+            <li><i class="fas fa-check-circle text-blue-500 mr-2"></i> Receive funding notifications</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-20 bg-gray-50">
+    <div class="max-w-5xl mx-auto px-5 text-center">
+      <i class="fas fa-quote-left text-blue-200 text-4xl mb-4"></i>
+      <div id="testimonial-slide" class="transition-all">
+        <p class="text-xl md:text-2xl text-gray-700 italic">“Nexus transformed how we manage investor relations. The calendar and document chamber saved us weeks of back‑and‑forth.”</p>
+        <p class="font-bold mt-6">— Sarah Chen, Founder of EcoTech</p>
+      </div>
+      <div class="flex justify-center gap-2 mt-6">
+        <button class="testimonial-dot active w-2 h-2 rounded-full bg-blue-600"></button>
+        <button class="testimonial-dot w-2 h-2 rounded-full bg-gray-300"></button>
+        <button class="testimonial-dot w-2 h-2 rounded-full bg-gray-300"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="demo" class="py-20">
+    <div class="max-w-4xl mx-auto bg-blue-600 rounded-3xl px-6 py-12 md:py-16 text-center text-white shadow-xl">
+      <h2 class="text-3xl md:text-4xl font-bold">Ready to accelerate your deals?</h2>
+      <p class="text-blue-100 mt-3 text-lg">Join the waitlist for early access – limited spots available.</p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+        <input type="email" placeholder="Your work email" class="px-5 py-3 rounded-full text-gray-800 w-full sm:w-72 focus:outline-none">
+        <button class="bg-white text-blue-600 font-semibold px-8 py-3 rounded-full hover:shadow-lg transition">Get Early Access</button>
+      </div>
+      <p class="text-blue-100 text-sm mt-4">No spam, only platform updates.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-white border-t py-12">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 grid md:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-2"><i class="fas fa-chart-line text-blue-600 text-xl"></i><span class="font-black text-xl">Nexus<span class="text-blue-600">Platform</span></span></div>
+        <p class="text-gray-500 text-sm mt-3">Empowering smarter collaboration between investors and entrepreneurs.</p>
+        <div class="flex gap-3 mt-4"><i class="fab fa-twitter text-gray-400 hover:text-blue-500 cursor-pointer"></i><i class="fab fa-linkedin text-gray-400 hover:text-blue-500 cursor-pointer"></i><i class="fab fa-github text-gray-400 hover:text-blue-500 cursor-pointer"></i></div>
+      </div>
+      <div><h4 class="font-bold">Product</h4><ul class="mt-3 space-y-2 text-sm text-gray-500"><li>Features</li><li>Pricing</li><li>Security</li><li>Roadmap</li></ul></div>
+      <div><h4 class="font-bold">Company</h4><ul class="mt-3 space-y-2 text-sm text-gray-500"><li>About</li><li>Blog</li><li>Careers</li><li>Press</li></ul></div>
+      <div><h4 class="font-bold">Contact</h4><ul class="mt-3 space-y-2 text-sm text-gray-500"><li><i class="fas fa-envelope mr-2"></i> hello@nexusplatform.com</li><li><i class="fas fa-phone-alt mr-2"></i> +1 (555) 123-4567</li><li><i class="fas fa-map-marker-alt mr-2"></i> San Francisco, CA</li></ul></div>
+    </div>
+    <div class="text-center text-gray-400 text-sm border-t mt-10 pt-6">© 2026 Nexus Platform – All rights reserved.</div>
+  </footer>
+</main>
+
+<script>
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  if(menuBtn) menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+  const dots = document.querySelectorAll('.testimonial-dot');
+  const testimonialTexts = [
+    "“Nexus transformed how we manage investor relations. The calendar and document chamber saved us weeks of back‑and‑forth.” — Sarah Chen, Founder of EcoTech",
+    "“As an entrepreneur, finding investors is chaotic. Nexus brought clarity. The video call and e‑signature are game changers.” — Marcus Lee, CEO of FinLeap",
+    "“The role‑based dashboards are brilliant. I see exactly which startups need funding. Mock payments help us simulate deals before committing.” — Jessica Wu, Angel Investor"
+  ];
+  let currentTestimonial = 0;
+  function updateTestimonial(index) {
+    const slideDiv = document.getElementById('testimonial-slide');
+    if(slideDiv) slideDiv.innerHTML = `<p class="text-xl md:text-2xl text-gray-700 italic">${testimonialTexts[index].split('—')[0]}</p><p class="font-bold mt-6">— ${testimonialTexts[index].split('—')[1]}</p>`;
+    dots.forEach((dot, i) => {
+      dot.classList.remove('bg-blue-600', 'active');
+      dot.classList.add('bg-gray-300');
+      if(i === index) dot.classList.add('bg-blue-600', 'active');
+    });
+  }
+  dots.forEach((dot, idx) => dot.addEventListener('click', () => { currentTestimonial = idx; updateTestimonial(currentTestimonial); }));
+  setInterval(() => { currentTestimonial = (currentTestimonial + 1) % testimonialTexts.length; updateTestimonial(currentTestimonial); }, 5000);
+</script>
+</body>
+</html>

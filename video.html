@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Nexus – Video Call</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    .video-container {
+      background: linear-gradient(135deg, #1e2937, #0f172a);
+    }
+    .control-btn {
+      transition: all 0.3s;
+    }
+    .control-btn:hover {
+      transform: scale(1.1);
+    }
+    .active-btn {
+      background-color: #22c55e !important;
+      color: white;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+<!-- ========== UPDATED HEADER (Same as dashboards & payments) ========== -->
+<header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-2">
+      <i class="fas fa-chart-line text-blue-600 text-3xl"></i>
+      <span class="text-2xl font-black text-gray-900">Nexus<span class="text-blue-600">Platform</span></span>
+    </div>
+    <nav class="hidden md:flex gap-7 text-gray-600 font-medium" id="nav-links">
+      <a href="#" id="dashboard-link" class="hover:text-blue-600">Dashboard</a>
+      <a href="meetings.html" class="hover:text-blue-600">Meetings</a>
+      <a href="video.html" class="text-blue-600 font-semibold">Video Call</a>
+      <a href="documents.html" class="hover:text-blue-600">Documents</a>
+      <a href="payments.html" class="hover:text-blue-600">Payments</a>
+    </nav>
+    <div class="flex items-center gap-4">
+      <span id="user-role-badge" class="text-xs bg-gray-100 px-3 py-1 rounded-full hidden md:inline"></span>
+      <button id="logout-btn" class="text-red-500 hover:text-red-700 text-sm font-medium">Logout</button>
+      <button id="mobile-menu-btn" class="md:hidden text-gray-600 text-2xl"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden hidden bg-white border-t px-5 py-4 flex flex-col gap-3">
+    <a href="#" id="mobile-dashboard-link">Dashboard</a>
+    <a href="meetings.html">Meetings</a>
+    <a href="video.html" class="text-blue-600">Video Call</a>
+    <a href="documents.html">Documents</a>
+    <a href="payments.html">Payments</a>
+    <button id="mobile-logout" class="text-left text-red-500">Logout</button>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-6 py-8">
+  <div class="flex justify-between items-center mb-6 flex-wrap gap-4">
+    <div>
+      <h1 class="text-3xl font-bold">Meeting with <span id="meeting-with" class="text-blue-600">TechVentures</span></h1>
+      <p class="text-gray-500">Pitch Discussion • 45 minutes</p>
+    </div>
+    <button id="back-dashboard-btn" class="text-gray-500 hover:text-gray-700 flex items-center gap-2">
+      <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </button>
+  </div>
+
+  <!-- Video Area -->
+  <div class="video-container rounded-3xl overflow-hidden shadow-2xl relative aspect-video">
+    <!-- Remote Video (Main) -->
+    <video id="remote-video" autoplay playsinline class="w-full h-full object-cover"></video>
+
+    <!-- Local Video (Picture-in-Picture) -->
+    <div class="absolute bottom-6 right-6 w-52 md:w-72 bg-black rounded-2xl overflow-hidden border-4 border-white shadow-xl">
+      <video id="local-video" autoplay muted playsinline class="w-full h-full object-cover"></video>
+      <div class="absolute bottom-2 left-2 bg-black/70 text-white text-xs px-3 py-1 rounded-lg">You</div>
+    </div>
+
+    <!-- Call Info Overlay -->
+    <div class="absolute top-6 left-6 bg-black/60 text-white px-5 py-3 rounded-2xl backdrop-blur-md">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-blue-500 rounded-2xl flex items-center justify-center text-lg">👔</div>
+        <div>
+          <p class="font-medium">TechVentures - Investor</p>
+          <p class="text-xs text-green-400">Connected • Excellent Connection</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="flex justify-center gap-4 mt-8 flex-wrap">
+    <button onclick="toggleAudio()" id="audio-btn"
+            class="control-btn bg-gray-800 hover:bg-gray-700 text-white w-16 h-16 rounded-3xl flex items-center justify-center text-2xl">
+      <i class="fas fa-microphone"></i>
+    </button>
+
+    <button onclick="toggleVideo()" id="video-btn"
+            class="control-btn bg-gray-800 hover:bg-gray-700 text-white w-16 h-16 rounded-3xl flex items-center justify-center text-2xl">
+      <i class="fas fa-video"></i>
+    </button>
+
+    <button onclick="toggleScreenShare()" id="screen-btn"
+            class="control-btn bg-gray-800 hover:bg-gray-700 text-white w-16 h-16 rounded-3xl flex items-center justify-center text-2xl">
+      <i class="fas fa-desktop"></i>
+    </button>
+
+    <button onclick="toggleChat()" 
+            class="control-btn bg-gray-800 hover:bg-gray-700 text-white w-16 h-16 rounded-3xl flex items-center justify-center text-2xl">
+      <i class="fas fa-comment-dots"></i>
+    </button>
+
+    <button onclick="endCall()" 
+            class="control-btn bg-red-600 hover:bg-red-700 text-white w-16 h-16 rounded-3xl flex items-center justify-center text-2xl">
+      <i class="fas fa-phone-slash"></i>
+    </button>
+  </div>
+
+  <p class="text-center text-gray-500 text-sm mt-6">Press ESC to exit full screen • Camera & Mic access required</p>
+</main>
+
+<script>
+  // Storage & Role-based redirect
+  const STORAGE_SESSION = "nexus_session";
+  let currentUser = null;
+  let localStream = null;
+  let screenStream = null;
+  let isVideoOn = true;
+  let isAudioOn = true;
+  let timerInterval = null;
+  let seconds = 0;
+
+  const localVideo = document.getElementById('local-video');
+  const remoteVideo = document.getElementById('remote-video');
+  const timerEl = document.getElementById('call-timer');
+
+  // Check login and get user
+  if (!localStorage.getItem(STORAGE_SESSION)) {
+    window.location.href = 'login.html';
+  }
+  currentUser = JSON.parse(localStorage.getItem(STORAGE_SESSION));
+  
+  // Role-based dashboard URL
+  const dashboardUrl = currentUser.role === 'investor' ? 'investor-dashboard.html' : 'entrepreneur-dashboard.html';
+  // Set dashboard links
+  document.getElementById('dashboard-link').href = dashboardUrl;
+  document.getElementById('mobile-dashboard-link').href = dashboardUrl;
+  document.getElementById('back-dashboard-btn').onclick = () => { window.location.href = dashboardUrl; };
+  
+  // Set role badge
+  const badge = document.getElementById('user-role-badge');
+  if (badge) {
+    badge.innerText = currentUser.role === 'investor' ? 'Investor' : 'Entrepreneur';
+    badge.classList.add(currentUser.role === 'investor' ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800');
+  }
+
+  // Timer functions
+  function startTimer() {
+    if (timerInterval) clearInterval(timerInterval);
+    seconds = 0;
+    timerInterval = setInterval(() => {
+      seconds++;
+      const min = Math.floor(seconds / 60);
+      const sec = seconds % 60;
+      timerEl.textContent = `${min.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;
+    }, 1000);
+  }
+
+  // Start call (camera/mic)
+  async function startCall() {
+    try {
+      localStream = await navigator.mediaDevices.getUserMedia({ 
+        video: true, 
+        audio: true 
+      });
+      localVideo.srcObject = localStream;
+      
+      // Simulate remote video (real WebRTC can be integrated)
+      remoteVideo.src = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny_720p.mp4";
+      remoteVideo.play();
+      
+      startTimer();
+    } catch (err) {
+      alert("Camera or Microphone access denied. Please allow access to continue call.");
+    }
+  }
+
+  function endCall() {
+    if (localStream) {
+      localStream.getTracks().forEach(track => track.stop());
+    }
+    if (screenStream) screenStream.getTracks().forEach(track => track.stop());
+    if (timerInterval) clearInterval(timerInterval);
+    
+    alert("Call Ended");
+    window.location.href = dashboardUrl; // Go to role-based dashboard
+  }
+
+  function toggleAudio() {
+    if (!localStream) return;
+    isAudioOn = !isAudioOn;
+    localStream.getAudioTracks()[0].enabled = isAudioOn;
+    document.getElementById('audio-btn').innerHTML = isAudioOn ? 
+      `<i class="fas fa-microphone"></i>` : `<i class="fas fa-microphone-slash text-red-400"></i>`;
+  }
+
+  function toggleVideo() {
+    if (!localStream) return;
+    isVideoOn = !isVideoOn;
+    localStream.getVideoTracks()[0].enabled = isVideoOn;
+    document.getElementById('video-btn').innerHTML = isVideoOn ? 
+      `<i class="fas fa-video"></i>` : `<i class="fas fa-video-slash text-red-400"></i>`;
+  }
+
+  async function toggleScreenShare() {
+    if (screenStream) {
+      screenStream.getTracks().forEach(track => track.stop());
+      screenStream = null;
+      document.getElementById('screen-btn').innerHTML = `<i class="fas fa-desktop"></i>`;
+      return;
+    }
+
+    try {
+      screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+      const screenTrack = screenStream.getVideoTracks()[0];
+      
+      if (localStream) {
+        const oldTrack = localStream.getVideoTracks()[0];
+        if (oldTrack) oldTrack.stop();
+        localStream.removeTrack(oldTrack);
+        localStream.addTrack(screenTrack);
+        localVideo.srcObject = localStream;
+      }
+      
+      document.getElementById('screen-btn').innerHTML = `<i class="fas fa-stop-circle text-red-400"></i>`;
+      
+      screenTrack.onended = () => {
+        document.getElementById('screen-btn').innerHTML = `<i class="fas fa-desktop"></i>`;
+      };
+    } catch (err) {
+      alert("Screen sharing cancelled or not supported");
+    }
+  }
+
+  function toggleChat() {
+    alert("💬 Chat feature will be available soon.");
+  }
+
+  // Auto start call when page loads
+  window.onload = () => {
+    startCall();
+  };
+
+  // Keyboard shortcut to end call
+  document.addEventListener('keydown', (e) => {
+    if (e.key === "Escape") endCall();
+  });
+
+  // Logout function
+  function logout() {
+    localStorage.removeItem(STORAGE_SESSION);
+    window.location.href = 'index.html';
+  }
+  document.getElementById('logout-btn').addEventListener('click', logout);
+  const mobileLogout = document.getElementById('mobile-logout');
+  if (mobileLogout) mobileLogout.addEventListener('click', logout);
+
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  if (menuBtn) {
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  }
+</script>
+</body>
+</html>

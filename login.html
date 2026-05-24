@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Nexus – Login / Register</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: #1e293b; color: white; padding: 10px 20px; border-radius: 40px; z-index: 2000; opacity: 0; transition: 0.2s; pointer-events: none; }
+    .toast.show { opacity: 1; }
+    .gradient-bg { background: linear-gradient(135deg, #eef2ff 0%, #ffffff 100%); }
+  </style>
+</head>
+<body class="bg-white text-gray-800">
+
+<!-- ========== HEADER ========== -->
+<header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-100">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-4 flex flex-wrap justify-between items-center">
+    <div class="flex items-center gap-2">
+      <i class="fas fa-chart-line text-blue-600 text-2xl"></i>
+      <span class="text-xl md:text-2xl font-black text-gray-900">Nexus<span class="text-blue-600">Platform</span></span>
+    </div>
+    <nav class="hidden md:flex gap-7 text-gray-600 font-medium">
+      <a href="index.html#features" class="hover:text-blue-600 transition">Features</a>
+      <a href="index.html#how-it-works" class="hover:text-blue-600 transition">How it works</a>
+      <a href="index.html#roles" class="hover:text-blue-600 transition">For Investors & Entrepreneurs</a>
+      <a href="index.html#contact" class="hover:text-blue-600 transition">Contact</a>
+    </nav>
+    <div class="flex items-center gap-4">
+      <a href="login.html" class="hidden md:block bg-blue-600 text-white px-5 py-2 rounded-full text-sm font-semibold shadow-md hover:bg-blue-700 transition">Get Early Access</a>
+      <button id="mobile-menu-btn" class="md:hidden text-gray-600 text-2xl"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="md:hidden hidden bg-white border-t px-5 py-4 flex flex-col gap-3">
+    <a href="index.html#features">Features</a>
+    <a href="index.html#how-it-works">How it works</a>
+    <a href="index.html#roles">For Investors & Entrepreneurs</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="login.html" class="bg-blue-600 text-white text-center py-2 rounded-full">Get Early Access</a>
+  </div>
+</header>
+
+<!-- ========== MAIN CONTENT: LOGIN / REGISTER / 2FA ========== -->
+<main class="gradient-bg min-h-screen py-16 md:py-24">
+  <div class="max-w-md mx-auto px-5">
+    <div id="toast" class="toast"></div>
+
+    <!-- Login Card -->
+    <div id="login-card" class="bg-white rounded-2xl shadow-xl p-8">
+      <div class="text-center mb-6">
+        <i class="fas fa-chart-line text-blue-600 text-3xl"></i>
+        <h2 class="text-2xl font-bold text-gray-800 mt-2">Welcome back</h2>
+        <p class="text-gray-500 text-sm">Sign in to your Nexus account</p>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Email address</label>
+          <input type="email" id="login-email" class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="investor@nexus.com" value="investor@nexus.com">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+          <input type="password" id="login-password" class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-blue-500" placeholder="••••••••" value="pass123">
+        </div>
+        <button id="login-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition shadow-md">Sign in → 2FA</button>
+        <p class="text-center text-sm text-gray-500 mt-4">
+          Don't have an account? 
+          <button id="show-register" class="text-blue-600 hover:underline font-medium">Create one</button>
+        </p>
+        <div class="mt-6 pt-4 border-t border-gray-100">
+          <p class="text-xs text-center text-gray-400">Demo credentials:<br>investor@nexus.com / pass123 &nbsp;|&nbsp; entrepreneur@nexus.com / pass123</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Register Card (hidden initially) -->
+    <div id="register-card" class="bg-white rounded-2xl shadow-xl p-8 hidden">
+      <div class="text-center mb-6">
+        <i class="fas fa-user-plus text-blue-600 text-3xl"></i>
+        <h2 class="text-2xl font-bold text-gray-800 mt-2">Create account</h2>
+        <p class="text-gray-500 text-sm">Join Nexus as Investor or Entrepreneur</p>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Full name</label>
+          <input id="reg-name" type="text" class="w-full border border-gray-300 rounded-xl p-3" placeholder="John Doe">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+          <input id="reg-email" type="email" class="w-full border border-gray-300 rounded-xl p-3" placeholder="you@example.com">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+          <input id="reg-password" type="password" class="w-full border border-gray-300 rounded-xl p-3" placeholder="Create a strong password">
+          <div class="mt-2 h-1 bg-gray-200 rounded-full"><div id="pw-strength-bar" class="h-1 bg-blue-600 rounded-full" style="width:0%"></div></div>
+          <p id="pw-strength-text" class="text-xs text-gray-500 mt-1">Password strength: <span>Very weak</span></p>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">I am a</label>
+          <select id="reg-role" class="w-full border border-gray-300 rounded-xl p-3">
+            <option value="investor">Investor</option>
+            <option value="entrepreneur">Entrepreneur</option>
+          </select>
+        </div>
+        <button id="register-submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition">Register</button>
+        <p class="text-center text-sm text-gray-500 mt-2">
+          Already have an account? 
+          <button id="back-login" class="text-blue-600 hover:underline">Sign in</button>
+        </p>
+      </div>
+    </div>
+
+    <!-- 2FA Card (hidden initially) -->
+    <div id="2fa-card" class="bg-white rounded-2xl shadow-xl p-8 text-center hidden">
+      <i class="fas fa-mobile-alt text-blue-600 text-4xl mb-3"></i>
+      <h3 class="text-xl font-bold">Two‑Factor Authentication</h3>
+      <p class="text-gray-500 text-sm mt-1">Enter the 6‑digit code from your authenticator app.</p>
+      <p class="text-gray-400 text-xs mt-2">(Mock: use code <strong class="text-blue-600">123456</strong>)</p>
+      <input id="otp-code" type="text" class="w-full border border-gray-300 rounded-xl p-3 mt-4 text-center text-2xl font-mono" placeholder="123456" maxlength="6">
+      <button id="verify-2fa" class="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold">Verify & Continue</button>
+      <button id="cancel-2fa" class="mt-2 text-sm text-gray-400 hover:text-gray-600">Cancel</button>
+    </div>
+  </div>
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="bg-white border-t py-12">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid md:grid-cols-4 gap-8">
+    <div>
+      <div class="flex items-center gap-2"><i class="fas fa-chart-line text-blue-600 text-xl"></i><span class="font-black text-xl">Nexus<span class="text-blue-600">Platform</span></span></div>
+      <p class="text-gray-500 text-sm mt-3">Empowering smarter collaboration between investors and entrepreneurs.</p>
+      <div class="flex gap-3 mt-4"><i class="fab fa-twitter text-gray-400 hover:text-blue-500 cursor-pointer"></i><i class="fab fa-linkedin text-gray-400 hover:text-blue-500 cursor-pointer"></i><i class="fab fa-github text-gray-400 hover:text-blue-500 cursor-pointer"></i></div>
+    </div>
+    <div><h4 class="font-bold">Product</h4><ul class="mt-3 space-y-2 text-sm text-gray-500"><li>Features</li><li>Pricing</li><li>Security</li><li>Roadmap</li></ul></div>
+    <div><h4 class="font-bold">Company</h4><ul class="mt-3 space-y-2 text-sm text-gray-500"><li>About</li><li>Blog</li><li>Careers</li><li>Press</li></ul></div>
+    <div><h4 class="font-bold">Contact</h4><ul class="mt-3 space-y-2 text-sm text-gray-500"><li><i class="fas fa-envelope mr-2"></i> hello@nexusplatform.com</li><li><i class="fas fa-phone-alt mr-2"></i> +1 (555) 123-4567</li><li><i class="fas fa-map-marker-alt mr-2"></i> San Francisco, CA</li></ul></div>
+  </div>
+  <div class="text-center text-gray-400 text-sm border-t mt-10 pt-6">© 2026 Nexus Platform – All rights reserved.</div>
+</footer>
+
+<script>
+  // ========== STORAGE KEYS (same as dashboards) ==========
+  const STORAGE_USERS = "nexus_users";
+  const STORAGE_WALLET = "nexus_wallet";
+  const STORAGE_SESSION = "nexus_session";
+  const STORAGE_MEETINGS = "nexus_meetings";
+  const STORAGE_DOCUMENTS = "nexus_documents";
+  const STORAGE_TRANSACTIONS = "nexus_transactions";
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.innerText = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+
+  function loadData(key, def=[]) {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : def;
+  }
+  function saveData(key, data) { localStorage.setItem(key, JSON.stringify(data)); }
+
+  // Initialize database if empty (with demo users and wallets)
+  if (!localStorage.getItem(STORAGE_USERS)) {
+    // Demo users
+    const users = [
+      { id: 'u1', email: 'investor@nexus.com', password: 'pass123', role: 'investor', name: 'Alex Morgan' },
+      { id: 'u2', email: 'entrepreneur@nexus.com', password: 'pass123', role: 'entrepreneur', name: 'Jamie Chen' }
+    ];
+    saveData(STORAGE_USERS, users);
+    
+    // Wallets (investor high balance, entrepreneur lower)
+    const wallets = { u1: 500000, u2: 12500 };
+    saveData(STORAGE_WALLET, wallets);
+    
+    // Sample meetings
+    const meetings = [
+      { id: 'm1', title: 'Pitch Call', investorId: 'u1', investorName: 'Alex Morgan', entrepreneurId: 'u2', entrepreneurName: 'Jamie Chen', datetime: '2026-06-20T14:00', status: 'pending' },
+      { id: 'm2', title: 'Follow-up', investorId: 'u1', investorName: 'Alex Morgan', entrepreneurId: 'u2', entrepreneurName: 'Jamie Chen', datetime: '2026-06-15T10:30', status: 'accepted' }
+    ];
+    saveData(STORAGE_MEETINGS, meetings);
+    
+    // Sample documents
+    const docs = [
+      { id: 'doc1', name: 'Term Sheet.pdf', entrepreneurId: 'u2', status: 'draft', uploadedAt: new Date().toISOString() },
+      { id: 'doc2', name: 'NDA.pdf', entrepreneurId: 'u2', status: 'signed', uploadedAt: new Date().toISOString() }
+    ];
+    saveData(STORAGE_DOCUMENTS, docs);
+    
+    // Sample transactions
+    const transactions = [
+      { id: 'tx1', from: 'u1', to: 'u2', amount: 50000, date: new Date().toISOString() }
+    ];
+    saveData(STORAGE_TRANSACTIONS, transactions);
+  }
+
+  let tempUser = null;
+
+  // Password strength meter
+  function updatePasswordStrength(pw) {
+    let score = 0;
+    if (pw.length >= 8) score++;
+    if (/[A-Z]/.test(pw)) score++;
+    if (/[0-9]/.test(pw)) score++;
+    if (/[^A-Za-z0-9]/.test(pw)) score++;
+    const width = (score/4)*100;
+    const strengthText = ['Very weak', 'Weak', 'Moderate', 'Strong', 'Very strong'][score];
+    document.getElementById('pw-strength-bar').style.width = width + '%';
+    document.querySelector('#pw-strength-text span').innerText = strengthText;
+  }
+
+  // UI switching
+  function showLogin() {
+    document.getElementById('login-card').classList.remove('hidden');
+    document.getElementById('register-card').classList.add('hidden');
+    document.getElementById('2fa-card').classList.add('hidden');
+  }
+  function showRegister() {
+    document.getElementById('login-card').classList.add('hidden');
+    document.getElementById('register-card').classList.remove('hidden');
+    document.getElementById('2fa-card').classList.add('hidden');
+  }
+  function show2FA() {
+    document.getElementById('login-card').classList.add('hidden');
+    document.getElementById('register-card').classList.add('hidden');
+    document.getElementById('2fa-card').classList.remove('hidden');
+  }
+
+  // Registration
+  function handleRegister(name, email, pwd, role) {
+    let strength = 0;
+    if (pwd.length >= 8) strength++;
+    if (/[A-Z]/.test(pwd)) strength++;
+    if (/[0-9]/.test(pwd)) strength++;
+    if (/[^A-Za-z0-9]/.test(pwd)) strength++;
+    if (strength < 2) {
+      showToast('Weak password! Use at least 8 chars, uppercase, number, special char.');
+      return false;
+    }
+    const users = loadData(STORAGE_USERS, []);
+    if (users.find(u => u.email === email)) {
+      showToast('Email already exists');
+      return false;
+    }
+    const newId = 'u' + Date.now();
+    const newUser = { id: newId, email, password: pwd, role, name };
+    users.push(newUser);
+    saveData(STORAGE_USERS, users);
+    
+    // Initialize wallet
+    let wallets = loadData(STORAGE_WALLET, {});
+    wallets[newId] = (role === 'investor') ? 500000 : 0;
+    saveData(STORAGE_WALLET, wallets);
+    
+    showToast('Registration successful! Please login.');
+    showLogin();
+    return true;
+  }
+
+  // Login step 1
+  function handleLogin(email, pwd) {
+    const users = loadData(STORAGE_USERS, []);
+    const user = users.find(u => u.email === email && u.password === pwd);
+    if (user) {
+      tempUser = user;
+      show2FA();
+    } else {
+      showToast('Invalid email or password');
+    }
+  }
+
+  // 2FA verification and role-based redirect
+  function verify2FA(code) {
+    if (code === '123456' && tempUser) {
+      // Store session
+      localStorage.setItem(STORAGE_SESSION, JSON.stringify(tempUser));
+      // Redirect based on role
+      if (tempUser.role === 'investor') {
+        window.location.href = 'investor-dashboard.html';
+      } else {
+        window.location.href = 'entrepreneur-dashboard.html';
+      }
+    } else {
+      showToast('Invalid 2FA code');
+    }
+  }
+
+  // Event listeners
+  document.getElementById('login-btn').addEventListener('click', () => {
+    const email = document.getElementById('login-email').value;
+    const pwd = document.getElementById('login-password').value;
+    handleLogin(email, pwd);
+  });
+  document.getElementById('show-register').addEventListener('click', showRegister);
+  document.getElementById('back-login').addEventListener('click', showLogin);
+  document.getElementById('register-submit').addEventListener('click', () => {
+    const name = document.getElementById('reg-name').value;
+    const email = document.getElementById('reg-email').value;
+    const pwd = document.getElementById('reg-password').value;
+    const role = document.getElementById('reg-role').value;
+    if (name && email && pwd) handleRegister(name, email, pwd, role);
+    else showToast('All fields required');
+  });
+  document.getElementById('verify-2fa').addEventListener('click', () => {
+    const code = document.getElementById('otp-code').value;
+    verify2FA(code);
+  });
+  document.getElementById('cancel-2fa').addEventListener('click', showLogin);
+  document.getElementById('reg-password').addEventListener('input', (e) => updatePasswordStrength(e.target.value));
+
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  if (menuBtn) menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+  // If already logged in, redirect to appropriate dashboard
+  const existingSession = localStorage.getItem(STORAGE_SESSION);
+  if (existingSession) {
+    const user = JSON.parse(existingSession);
+    if (user.role === 'investor') window.location.href = 'investor-dashboard.html';
+    else if (user.role === 'entrepreneur') window.location.href = 'entrepreneur-dashboard.html';
+    else window.location.href = 'dashboard.html'; // fallback
+  }
+</script>
+</body>
+</html>

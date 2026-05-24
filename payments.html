@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Nexus – Payments</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{font-family:'Inter',sans-serif;}
+    .card-hover:hover { transform: translateY(-6px); transition: all 0.3s; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-2">
+      <i class="fas fa-chart-line text-blue-600 text-3xl"></i>
+      <span class="text-2xl font-black text-gray-900">Nexus<span class="text-blue-600">Platform</span></span>
+    </div>
+    <nav class="hidden md:flex gap-7 text-gray-600 font-medium" id="nav-links">
+      <!-- Dashboard link will be set dynamically by JS -->
+      <a href="#" id="dashboard-link" class="hover:text-blue-600">Dashboard</a>
+      <a href="meetings.html" class="hover:text-blue-600">Meetings</a>
+      <a href="video.html" class="hover:text-blue-600">Video Call</a>
+      <a href="documents.html" class="hover:text-blue-600">Documents</a>
+      <a href="payments.html" class="text-blue-600 font-semibold">Payments</a>
+    </nav>
+    <div class="flex items-center gap-4">
+      <span id="user-role-badge" class="text-xs bg-gray-100 px-3 py-1 rounded-full hidden md:inline"></span>
+      <button id="logout-btn" class="text-red-500 hover:text-red-700 text-sm font-medium">Logout</button>
+      <button id="mobile-menu-btn" class="md:hidden text-gray-600 text-2xl"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden hidden bg-white border-t px-5 py-4 flex flex-col gap-3">
+    <a href="#" id="mobile-dashboard-link">Dashboard</a>
+    <a href="meetings.html">Meetings</a>
+    <a href="video.html">Video Call</a>
+    <a href="documents.html">Documents</a>
+    <a href="payments.html" class="text-blue-600">Payments</a>
+    <button id="mobile-logout" class="text-left text-red-500">Logout</button>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-5 md:px-8 py-10">
+  <div class="bg-white rounded-3xl shadow-sm p-6">
+    <h2 class="text-2xl font-bold mb-4">💳 Payments & Wallet</h2>
+    <div class="mt-6 bg-blue-50 p-5 rounded-xl">
+      <p class="text-gray-500">Current Balance</p>
+      <p id="wallet-balance" class="text-4xl font-bold text-blue-700">$0</p>
+    </div>
+    <div class="flex flex-wrap gap-3 mt-6">
+      <button id="deposit-btn" class="bg-green-100 text-green-700 px-5 py-2 rounded-xl hover:bg-green-200 transition">Deposit</button>
+      <button id="withdraw-btn" class="bg-red-100 text-red-700 px-5 py-2 rounded-xl hover:bg-red-200 transition">Withdraw</button>
+      <button id="transfer-btn" class="bg-blue-100 text-blue-700 px-5 py-2 rounded-xl hover:bg-blue-200 transition">Transfer</button>
+      <button id="funding-btn" class="bg-indigo-600 text-white px-5 py-2 rounded-xl hover:bg-indigo-700 transition">💼 Funding Deal (Mock)</button>
+    </div>
+    <h3 class="font-bold mt-8 mb-3">Transaction History</h3>
+    <div class="w-full overflow-x-auto">
+      <table class="w-full text-sm text-left">
+        <thead class="bg-gray-100">
+          <tr><th class="p-3">Date</th><th class="p-3">Amount</th><th class="p-3">Details</th><th class="p-3">Status</th></tr>
+        </thead>
+        <tbody id="tx-history"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<footer class="bg-white border-t mt-16 py-8 text-center text-gray-400 text-sm">
+  © 2026 Nexus Platform – All rights reserved.
+</footer>
+
+<script>
+  // Storage Keys
+  const STORAGE_SESSION = "nexus_session";
+  const STORAGE_WALLET = "nexus_wallet";
+  const STORAGE_TRANSACTIONS = "nexus_transactions";
+  const STORAGE_USERS = "nexus_users";
+
+  if (!localStorage.getItem(STORAGE_SESSION)) {
+    window.location.href = 'login.html';
+  }
+  const currentUser = JSON.parse(localStorage.getItem(STORAGE_SESSION));
+
+  // Role-based dashboard URL
+  const dashboardUrl = currentUser.role === 'investor' ? 'investor-dashboard.html' : 'entrepreneur-dashboard.html';
+  // Set both desktop and mobile dashboard links
+  document.getElementById('dashboard-link').href = dashboardUrl;
+  document.getElementById('mobile-dashboard-link').href = dashboardUrl;
+
+  function loadData(key, defaultVal = []) {
+    return JSON.parse(localStorage.getItem(key) || JSON.stringify(defaultVal));
+  }
+  function saveData(key, data) {
+    localStorage.setItem(key, JSON.stringify(data));
+  }
+
+  let walletBalance = loadData(STORAGE_WALLET, {})[currentUser.id] || 0;
+
+  function updateUI() {
+    document.getElementById('wallet-balance').innerText = `$${walletBalance.toLocaleString()}`;
+    const badge = document.getElementById('user-role-badge');
+    if (badge) {
+      badge.innerText = currentUser.role === 'investor' ? 'Investor' : 'Entrepreneur';
+      badge.classList.add(currentUser.role === 'investor' ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800');
+    }
+    const transactions = loadData(STORAGE_TRANSACTIONS, []);
+    const myTransactions = transactions.filter(tx => tx.from === currentUser.id || tx.to === currentUser.id).slice(-10).reverse();
+    const tbody = document.getElementById('tx-history');
+    if (myTransactions.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4" class="p-4 text-center text-gray-400">No transactions yet</td></tr>';
+    } else {
+      tbody.innerHTML = myTransactions.map(tx => `
+        <tr class="border-b">
+          <td class="p-3">${new Date(tx.date).toLocaleDateString()}</td>
+          <td class="p-3 font-medium">$${tx.amount.toLocaleString()}</td>
+          <td class="p-3">${tx.from === currentUser.id ? `To ${tx.to || 'bank'}` : `From ${tx.from || 'bank'}`}</td>
+          <td class="p-3 text-green-600">Completed</td>
+        </tr>
+      `).join('');
+    }
+  }
+
+  function saveWallet() {
+    let wallets = loadData(STORAGE_WALLET, {});
+    wallets[currentUser.id] = walletBalance;
+    saveData(STORAGE_WALLET, wallets);
+  }
+
+  function addTransaction(amount, from, to, type) {
+    let txs = loadData(STORAGE_TRANSACTIONS, []);
+    txs.push({
+      id: Date.now(),
+      amount: amount,
+      from: from,
+      to: to,
+      type: type,
+      status: 'completed',
+      date: new Date().toISOString()
+    });
+    saveData(STORAGE_TRANSACTIONS, txs);
+  }
+
+  // Deposit
+  document.getElementById('deposit-btn').addEventListener('click', () => {
+    let amt = prompt('Enter deposit amount (USD):');
+    if (amt && !isNaN(amt) && parseFloat(amt) > 0) {
+      amt = parseFloat(amt);
+      walletBalance += amt;
+      saveWallet();
+      addTransaction(amt, 'bank', currentUser.id, 'deposit');
+      updateUI();
+      alert(`✅ Deposited $${amt}`);
+    } else alert('Invalid amount');
+  });
+
+  // Withdraw
+  document.getElementById('withdraw-btn').addEventListener('click', () => {
+    let amt = prompt('Enter withdraw amount (USD):');
+    if (amt && !isNaN(amt) && parseFloat(amt) > 0 && parseFloat(amt) <= walletBalance) {
+      amt = parseFloat(amt);
+      walletBalance -= amt;
+      saveWallet();
+      addTransaction(amt, currentUser.id, 'bank', 'withdraw');
+      updateUI();
+      alert(`✅ Withdrew $${amt}`);
+    } else alert('Invalid amount or insufficient balance');
+  });
+
+  // Transfer to another user
+  document.getElementById('transfer-btn').addEventListener('click', () => {
+    let email = prompt('Recipient email address:');
+    if (!email) return;
+    let users = loadData(STORAGE_USERS, []);
+    let recipient = users.find(u => u.email === email);
+    if (!recipient) { alert('User not found'); return; }
+    let amt = prompt(`Enter amount to transfer to ${recipient.name}:`);
+    if (amt && !isNaN(amt) && parseFloat(amt) > 0 && parseFloat(amt) <= walletBalance) {
+      amt = parseFloat(amt);
+      walletBalance -= amt;
+      saveWallet();
+      let recipientWallets = loadData(STORAGE_WALLET, {});
+      recipientWallets[recipient.id] = (recipientWallets[recipient.id] || 0) + amt;
+      saveData(STORAGE_WALLET, recipientWallets);
+      addTransaction(amt, currentUser.id, recipient.id, 'transfer');
+      updateUI();
+      alert(`✅ Transferred $${amt} to ${recipient.name}`);
+    } else alert('Invalid amount or insufficient balance');
+  });
+
+  // Funding Deal (only investors)
+  document.getElementById('funding-btn').addEventListener('click', () => {
+    if (currentUser.role !== 'investor') {
+      alert('Only investors can initiate a funding deal!');
+      return;
+    }
+    let users = loadData(STORAGE_USERS, []);
+    let entrepreneurs = users.filter(u => u.role === 'entrepreneur');
+    if (entrepreneurs.length === 0) { alert('No entrepreneurs found.'); return; }
+    let email = prompt('Enter entrepreneur email to fund:', entrepreneurs[0].email);
+    if (!email) return;
+    let target = entrepreneurs.find(e => e.email === email);
+    if (!target) { alert('Entrepreneur not found'); return; }
+    let amt = prompt(`Enter funding amount for ${target.name}:`);
+    if (amt && !isNaN(amt) && parseFloat(amt) > 0 && parseFloat(amt) <= walletBalance) {
+      amt = parseFloat(amt);
+      walletBalance -= amt;
+      saveWallet();
+      let targetWallets = loadData(STORAGE_WALLET, {});
+      targetWallets[target.id] = (targetWallets[target.id] || 0) + amt;
+      saveData(STORAGE_WALLET, targetWallets);
+      addTransaction(amt, currentUser.id, target.id, 'funding');
+      updateUI();
+      alert(`💰 Funded $${amt} to ${target.name} (${target.email})`);
+    } else alert('Invalid amount or insufficient balance');
+  });
+
+  function logout() {
+    localStorage.removeItem(STORAGE_SESSION);
+    window.location.href = 'index.html';
+  }
+  document.getElementById('logout-btn').addEventListener('click', logout);
+  const mobileLogout = document.getElementById('mobile-logout');
+  if (mobileLogout) mobileLogout.addEventListener('click', logout);
+
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  if (menuBtn) {
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+  }
+
+  updateUI();
+</script>
+</body>
+</html>
